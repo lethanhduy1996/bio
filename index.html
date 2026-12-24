@@ -1,91 +1,55 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duy Lê Thành</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Duyle — Cài DNS Anti-Revoke</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+    color: #fff; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px; padding: 32px 24px;
+    max-width: 380px; width: 100%; text-align: center;
+  }
+  .avatar { width: 84px; height: 84px; border-radius: 50%;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;align-items:center;justify-content:center;
+    font-size: 38px; margin: 0 auto 14px; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  p.sub { color: #cbd5e1; font-size: 14px; margin-bottom: 22px; }
+  .btn {
+    display: block; padding: 15px; border-radius: 12px;
+    text-decoration: none; font-weight: 600; font-size: 16px;
+    margin-bottom: 12px; transition: transform .15s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-main { background: linear-gradient(135deg,#667eea,#764ba2); color:#fff; }
+  .btn-ghost { background: rgba(255,255,255,.1); color:#e2e8f0; }
+  .note { font-size: 12px; color: #94a3b8; margin-top: 16px; line-height: 1.6; }
+</style>
 </head>
 <body>
-  <nav class="nav">
-    <a class="brand" href="#about">Duy Lê Thành</a>
-    <div class="nav-links">
-      <a href="#about">Trang chủ</a>
-      <a href="#intro">Giới thiệu</a>
-      <a href="#catalog">Danh sách</a>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" type="button">☾</button>
-      <button class="hamburger" id="menuBtn" type="button">☰</button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#about">Trang chủ</a>
-      <a href="#intro">Giới thiệu</a>
-      <a href="#catalog">Danh sách</a>
-      <a href="admin.html">Admin</a>
-    </div>
-  </nav>
-  <header class="hero" id="about">
-    <div class="avatar-wrap">
-      <img src="https://avatars.githubusercontent.com/u/281629102?v=4" alt="Duy Lê Thành" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" />
-      <div class="avatar-fallback" style="display:none">DL</div>
-    </div>
-    <h1 class="name">Duy Lê Thành <span class="verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></h1>
-    <p class="role">Admin · @lethanhduyy</p>
-    <p class="pitch">Kênh thông báo, nhóm chat và danh sách liên kết. Admin up link bằng key.</p>
-    <div class="socials">
-      <a class="social s-tg" href="https://t.me/ipahackgameioss" target="_blank" rel="noopener">✈</a>
-      <a class="social s-tg" href="https://t.me/ipahackgameios" target="_blank" rel="noopener">💬</a>
-      <a class="social s-ad" href="https://t.me/lethanhduyy" target="_blank" rel="noopener">Adm</a>
-    </div>
-  </header>
-  <main>
-    <section id="intro">
-      <div class="wrap">
-        <div class="label">Giới thiệu</div>
-        <div class="card-stack" id="linkList"></div>
-      </div>
-    </section>
-    <section id="catalog">
-      <div class="wrap">
-        <div class="label">Danh sách liên kết</div>
-        <div class="tabs">
-          <button class="tab active" data-group="esign" type="button">ESign</button>
-          <button class="tab" data-group="ksign" type="button">KSign</button>
-        </div>
-        <div class="install-list" id="catalogList"></div>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="legal"><a href="#about">Trang chủ</a><span>|</span><a href="admin.html">Admin</a></div>
-    <p>Copyright © 2026 Duy Lê Thành · @lethanhduyy</p>
-  </footer>
-  <script src="app.js"></script>
-  <script>
-    document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
-    document.getElementById("themeBtn").onclick = () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-    };
-    document.getElementById("menuBtn").onclick = () => document.getElementById("mobileMenu").classList.toggle("open");
-    document.getElementById("mobileMenu").onclick = () => document.getElementById("mobileMenu").classList.remove("open");
-    let catalog = [];
-    let group = "esign";
-    function paint() { Bio.renderCatalog("#catalogList", catalog, group); }
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        group = tab.dataset.group;
-        paint();
-      };
-    });
-    Bio.getLinks().then(links => Bio.renderLinks("#linkList", links));
-    Bio.getCatalog().then(items => { catalog = items; paint(); });
-  </script>
+<div class="card">
+  <div class="avatar">🛡️</div>
+  <h1>Duyle Anti-Revoke DNS</h1>
+  <p class="sub">Chặn Apple thu hồi app enterprise · DoH riêng</p>
+
+  <a class="btn btn-main" href="duyle-antirevoke%202.mobileconfig">📲 Cài DNS Anti-Revoke</a>
+  <a class="btn btn-ghost" href="https://maychudns.duylethanh067.workers.dev/dns-query?name=ocsp.apple.com">🧪 Kiểm tra server DNS</a>
+
+  <p class="note">
+    Bấm nút cài → Safari tải hồ sơ → <b>Cài đặt → Cài đặt chung →<br>VPN &amp; Quản lý thiết bị</b> → Cài đặt → Khởi động lại máy.<br>
+    ⚠️ Cài xong phải khởi động lại để DNS có hiệu lực.
+  </p>
+</div>
 </body>
 </html>
